@@ -116,6 +116,28 @@ table tr:nth-child(even){background:#f9f9f9;}
   h2{font-size:17px;}
   .tab-btn{padding:7px 12px;font-size:12px;}
   .nav-btn{font-size:12px;padding:11px 5px;}
+  table{font-size:13px;}
+  table th,table td{padding:7px 6px;}
+}
+@media(max-width:600px){
+  /* ضغط عمود # في الجداول */
+  table col:first-child{width:20px !important;}
+  table td:first-child,table th:first-child{padding:4px 3px;font-size:11px;text-align:center;}
+  /* سهم ⟺ الأفقي → سهم ⇕ عمودي مع توسيط */
+  .comp-arrow{flex:1 !important;justify-content:center;width:100%;padding:4px 0;text-align:center;}
+  .comp-arrow .arrow-h{display:none;}
+  .comp-arrow .arrow-v{display:inline !important;}
+  /* Grid ثنائي العمود → عمود واحد */
+  [style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr !important;}
+  /* auto-fill grids: عمود واحد على الموبايل */
+  [style*="minmax(200px"]{grid-template-columns:1fr !important;}
+  /* flex cards: تكديس عمودياً */
+  [style*="min-width:220px"]{min-width:100% !important;width:100%;}
+  [style*="min-width:200px"]{min-width:100% !important;width:100%;}
+  [style*="min-width:260px"]{min-width:100% !important;width:100%;}
+  [style*="min-width:180px"]{min-width:100% !important;width:100%;}
+  [style*="min-width:150px"]{min-width:100% !important;width:100%;}
+  [style*="min-width:140px"]{min-width:100% !important;width:100%;}
 }
 @media(max-width:480px){
   .container{margin:5px;padding:10px;}
@@ -123,6 +145,12 @@ table tr:nth-child(even){background:#f9f9f9;}
   .nav-btn{font-size:11px;padding:9px 3px;min-width:80px;}
   .tab-btn{font-size:11px;padding:6px 9px;}
   pre{font-size:12px;}
+  table{font-size:12px;display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  table th,table td{padding:6px 5px;min-width:60px;}
+  h2{font-size:15px;}
+  h3{font-size:14px;}
+  p{font-size:14px;}
+  li{font-size:14px;}
 }
 </style>
 </head>
@@ -258,7 +286,14 @@ table tr:nth-child(even){background:#f9f9f9;}
 
     <div class="divider"></div>
     <h2>6. أنواع الحاسبات (10 أنواع)</h2>
+    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
     <table>
+      <colgroup>
+        <col style="width:28px;">
+        <col style="width:22%;">
+        <col>
+        <col style="width:20%;">
+      </colgroup>
       <tr><th>#</th><th>النوع</th><th>الخصائص الجوهرية</th><th>الاستخدام</th></tr>
       <tr><td>1</td><td><strong>Mainframe</strong><br><small style="color:#555;">الحاسبات المركزية</small></td><td>يخدم <strong>آلاف المستخدمين</strong> عبر طرفيات عمياء (شاشة+لوحة بلا معالج)</td><td>البنوك، المستشفيات</td></tr>
       <tr><td>2</td><td><strong>Personal Computers</strong><br><small style="color:#555;">الحاسبات الشخصية</small></td><td>مستخدم واحد — معالج واحد — واجهة رسومية</td><td>المنازل والمكاتب</td></tr>
@@ -271,6 +306,7 @@ table tr:nth-child(even){background:#f9f9f9;}
       <tr><td>9</td><td><strong>Smart Cards</strong><br><small style="color:#555;">البطاقات الذكية</small></td><td>بطاقة بلاستيكية برقاقة إلكترونية — تمتلك ذاكرة صغيرة — <strong>تستطيع استقبال البيانات ومعالجتها وتخزينها</strong> — أمان عالٍ</td><td>بطاقات البنوك، الدفع الإلكتروني</td></tr>
       <tr><td>10</td><td><strong>Server Systems</strong><br><small style="color:#555;">أنظمة المخدمات</small></td><td>يقدم خدمات عبر الشبكة (ملفات، ويب، طباعة)</td><td>مراكز الإنترنت</td></tr>
     </table>
+    </div>
 
     <div style="display:flex;gap:12px;flex-wrap:wrap;margin:16px 0;">
       <div style="flex:1;min-width:220px;background:#e3f2fd;border-radius:8px;padding:16px;border-right:4px solid #2196F3;">
@@ -299,7 +335,7 @@ table tr:nth-child(even){background:#f9f9f9;}
         <p style="font-weight:800;color:#0d47a1;margin:0 0 6px;">Hardware — المكونات المادية (الجسد)</p>
         <p style="font-size:13px;color:#333;margin:0;">أجهزة ملموسة — موجودة لكن بلا روح بدون برامج</p>
       </div>
-      <div style="flex:0;display:flex;align-items:center;font-size:22px;color:#999;padding:0 4px;">⟺</div>
+      <div class="comp-arrow" style="flex:0;display:flex;align-items:center;font-size:22px;color:#999;padding:0 4px;"><span class="arrow-h">⟺</span><span class="arrow-v" style="display:none;">⇕</span></div>
       <div style="flex:1;min-width:200px;background:#f3e5f5;border-radius:8px;padding:14px;border-top:3px solid #9c27b0;text-align:center;">
         <div style="font-size:26px;margin-bottom:6px;">💾</div>
         <p style="font-weight:800;color:#4a148c;margin:0 0 6px;">Software — المكونات البرمجية (الروح)</p>
@@ -319,7 +355,7 @@ table tr:nth-child(even){background:#f9f9f9;}
           <li>للمستخدم العادي</li>
         </ul>
       </div>
-      <div style="flex:0;display:flex;align-items:center;font-size:22px;color:#999;padding:0 4px;">⟺</div>
+      <div class="comp-arrow" style="flex:0;display:flex;align-items:center;font-size:22px;color:#999;padding:0 4px;"><span class="arrow-h">⟺</span><span class="arrow-v" style="display:none;">⇕</span></div>
       <div style="flex:1;min-width:200px;background:#fff3e0;border-radius:8px;padding:14px;border-top:3px solid #FF9800;">
         <p style="font-weight:800;color:#e65100;margin:0 0 8px;">CLI — سطر الأوامر (Command Line Interface)</p>
         <ul style="margin:0;padding-right:16px;font-size:13px;color:#333;">
@@ -856,19 +892,23 @@ table tr:nth-child(even){background:#f9f9f9;}
     <h2>4. المتحكمات (Controllers)</h2>
     <p>الحاسبات الحديثة تتكون من: <strong>معالج واحد أو أكثر + عدة متحكمات</strong>، جميعها تتصل بذاكرة مشتركة عبر <strong>ناقل بيانات (Bus)</strong>.</p>
     <!-- رسم توضيحي للهيكل -->
-    <div style="background:#f5f5f5;border-radius:10px;padding:16px;margin:14px 0;overflow-x:auto;">
-      <div style="display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;min-width:480px;">
-        <div style="background:#1a237e;color:#fff;padding:10px 14px;border-radius:8px;text-align:center;"><strong>المعالج</strong><br><small>CPU</small></div>
-        <div style="font-size:1.3em;color:#999;">↔</div>
-        <div style="background:#37474f;color:#fff;padding:10px 18px;border-radius:8px;text-align:center;flex-grow:1;max-width:160px;"><strong>ناقل البيانات</strong><br><small>Bus</small></div>
-        <div style="font-size:1.3em;color:#999;">↔</div>
-        <div style="display:flex;flex-direction:column;gap:6px;">
+    <div style="background:#f5f5f5;border-radius:10px;padding:16px;margin:14px 0;">
+      <!-- الرسمة: عمودية على الجوال، أفقية على الـ desktop -->
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+        <!-- المعالج -->
+        <div style="background:#1a237e;color:#fff;padding:10px 24px;border-radius:8px;text-align:center;width:100%;max-width:220px;"><strong>المعالج</strong> — CPU</div>
+        <div style="font-size:1.2em;color:#999;">↕</div>
+        <!-- Bus في المنتصف -->
+        <div style="background:#37474f;color:#fff;padding:10px 18px;border-radius:8px;text-align:center;width:100%;max-width:260px;"><strong>ناقل البيانات</strong> — Bus</div>
+        <div style="font-size:1.2em;color:#999;">↕</div>
+        <!-- المتحكمات -->
+        <div style="display:flex;flex-direction:column;gap:6px;width:100%;max-width:260px;">
           <div style="background:#1565C0;color:#fff;padding:7px 12px;border-radius:6px;text-align:center;font-size:0.88em;"><strong>متحكم الطابعة</strong> + Buffer</div>
           <div style="background:#1565C0;color:#fff;padding:7px 12px;border-radius:6px;text-align:center;font-size:0.88em;"><strong>متحكم الشاشة</strong> + Buffer + معالج</div>
           <div style="background:#2e7d32;color:#fff;padding:7px 12px;border-radius:6px;text-align:center;font-size:0.88em;"><strong>متحكم الذاكرة</strong> (ينظم الوصول)</div>
         </div>
       </div>
-      <div style="text-align:center;margin-top:8px;color:#555;font-size:0.85em;">جميع المكونات تتصل عبر Bus (ناقل البيانات) → المتحكم يوفر واجهة بسيطة بدل التعقيد المباشر</div>
+      <div style="text-align:center;margin-top:10px;color:#555;font-size:0.85em;">جميع المكونات تتصل عبر Bus (ناقل البيانات) → المتحكم يوفر واجهة بسيطة بدل التعقيد المباشر</div>
     </div>
     <h3>الذاكرة المؤقتة (Buffer)</h3>
     <p>كل متحكم يحتوي على <strong>ذاكرة خازن (Buffer)</strong> تساعد في نقل البيانات بين الذاكرة الرئيسية والجهاز الطرفي.</p>
@@ -925,14 +965,14 @@ table tr:nth-child(even){background:#f9f9f9;}
       <tr><td><strong>User Mode — وضع المستخدم</strong></td><td>1</td><td>البرامج العادية</td><td>محدودة — لا وصول مباشر للأجهزة</td></tr>
       <tr><td><strong>Kernel Mode — وضع النواة</strong></td><td>0</td><td>نظام التشغيل</td><td>كاملة — وصول مباشر لكل شيء</td></tr>
     </table>
-    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:12px 0;">
-      <div style="background:#FF9800;color:#fff;padding:9px 14px;border-radius:8px;text-align:center;"><strong>برنامج عادي</strong><br><small>User Mode — وضع المستخدم</small></div>
-      <div style="font-size:1.2em;color:#666;">→</div>
-      <div style="background:#546e7a;color:#fff;padding:9px 14px;border-radius:8px;text-align:center;"><strong>System Call — نداء النظام</strong><br><small>يطلب خدمة</small></div>
-      <div style="font-size:1.2em;color:#666;">→</div>
-      <div style="background:#1a237e;color:#fff;padding:9px 14px;border-radius:8px;text-align:center;"><strong>Kernel Mode — وضع النواة</strong><br><small>OS ينفذ الخدمة</small></div>
-      <div style="font-size:1.2em;color:#666;">→</div>
-      <div style="background:#FF9800;color:#fff;padding:9px 14px;border-radius:8px;text-align:center;"><strong>User Mode — وضع المستخدم</strong><br><small>يعود للبرنامج</small></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;margin:12px 0;max-width:320px;margin-right:auto;margin-left:auto;">
+      <div style="background:#FF9800;color:#fff;padding:9px 14px;border-radius:8px;text-align:center;width:100%;"><strong>برنامج عادي</strong><br><small>User Mode — وضع المستخدم</small></div>
+      <div style="font-size:1.2em;color:#666;line-height:1;">↓</div>
+      <div style="background:#546e7a;color:#fff;padding:9px 14px;border-radius:8px;text-align:center;width:100%;"><strong>System Call — نداء النظام</strong><br><small>يطلب خدمة</small></div>
+      <div style="font-size:1.2em;color:#666;line-height:1;">↓</div>
+      <div style="background:#1a237e;color:#fff;padding:9px 14px;border-radius:8px;text-align:center;width:100%;"><strong>Kernel Mode — وضع النواة</strong><br><small>OS ينفذ الخدمة</small></div>
+      <div style="font-size:1.2em;color:#666;line-height:1;">↓</div>
+      <div style="background:#FF9800;color:#fff;padding:9px 14px;border-radius:8px;text-align:center;width:100%;"><strong>User Mode — وضع المستخدم</strong><br><small>يعود للبرنامج</small></div>
     </div>
     <div class="success-box">✅ <strong>الفائدة:</strong> حماية نظام التشغيل من البرامج الضارة ومنع البرامج من تعطيل بعضها.</div>
 
@@ -1042,27 +1082,27 @@ table tr:nth-child(even){background:#f9f9f9;}
       </div>
     </div>
     <h3>دورة تنفيذ الأوامر (Fetch-Execute Cycle — دورة الإحضار والتنفيذ) — مثال: 5+3</h3>
-    <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:12px 0;">
-      <div style="background:#1a237e;color:#fff;padding:10px 14px;border-radius:8px;text-align:center;min-width:100px;">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;margin:12px 0;max-width:320px;margin-right:auto;margin-left:auto;">
+      <div style="background:#1a237e;color:#fff;padding:10px 14px;border-radius:8px;text-align:center;width:100%;">
         <div style="font-weight:bold;">① Fetch — إحضار</div>
-        <div style="font-size:0.82em;margin-top:3px;opacity:0.9;">إحضار أمر<br>الجمع من الذاكرة</div>
+        <div style="font-size:0.82em;margin-top:3px;opacity:0.9;">إحضار أمر الجمع من الذاكرة</div>
       </div>
-      <div style="font-size:1.2em;color:#999;">→</div>
-      <div style="background:#283593;color:#fff;padding:10px 14px;border-radius:8px;text-align:center;min-width:100px;">
+      <div style="font-size:1.2em;color:#999;line-height:1;">↓</div>
+      <div style="background:#283593;color:#fff;padding:10px 14px;border-radius:8px;text-align:center;width:100%;">
         <div style="font-weight:bold;">② Decode — فك الشفرة</div>
-        <div style="font-size:0.82em;margin-top:3px;opacity:0.9;">فهم أنه جمع<br>يحتاج رقمين</div>
+        <div style="font-size:0.82em;margin-top:3px;opacity:0.9;">فهم أنه جمع — يحتاج رقمين</div>
       </div>
-      <div style="font-size:1.2em;color:#999;">→</div>
-      <div style="background:#303f9f;color:#fff;padding:10px 14px;border-radius:8px;text-align:center;min-width:100px;">
+      <div style="font-size:1.2em;color:#999;line-height:1;">↓</div>
+      <div style="background:#303f9f;color:#fff;padding:10px 14px;border-radius:8px;text-align:center;width:100%;">
         <div style="font-weight:bold;">③ Fetch Operands — إحضار المعاملات</div>
-        <div style="font-size:0.82em;margin-top:3px;opacity:0.9;">إحضار<br>5 و 3</div>
+        <div style="font-size:0.82em;margin-top:3px;opacity:0.9;">إحضار 5 و 3</div>
       </div>
-      <div style="font-size:1.2em;color:#999;">→</div>
-      <div style="background:#3949ab;color:#fff;padding:10px 14px;border-radius:8px;text-align:center;min-width:100px;">
+      <div style="font-size:1.2em;color:#999;line-height:1;">↓</div>
+      <div style="background:#3949ab;color:#fff;padding:10px 14px;border-radius:8px;text-align:center;width:100%;">
         <div style="font-weight:bold;">④ Execute — التنفيذ</div>
-        <div style="font-size:0.82em;margin-top:3px;opacity:0.9;">5+3=8<br>تُخزن النتيجة</div>
+        <div style="font-size:0.82em;margin-top:3px;opacity:0.9;">5+3=8 — تُخزن النتيجة</div>
       </div>
-      <div style="font-size:1.1em;color:#666;font-weight:bold;">→ تكرار</div>
+      <div style="font-size:1em;color:#666;font-weight:bold;margin-top:2px;">↺ تكرار</div>
     </div>
   </div>
 
@@ -1072,14 +1112,14 @@ table tr:nth-child(even){background:#f9f9f9;}
 
     <!-- قسم 1: خط زمني - عملية الحوسبة -->
     <h3 style="color:#0f3460;margin-top:20px;">1. عملية الحوسبة — تسلسل الخطوات</h3>
-    <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:12px 0;">
-      <div style="background:#2196F3;color:#fff;padding:10px 14px;border-radius:8px;text-align:center;min-width:90px;"><strong>الإدخال</strong><br><small>Input Device — جهاز الدخل</small></div>
-      <div style="font-size:1.4em;color:#666;">→</div>
-      <div style="background:#4CAF50;color:#fff;padding:10px 14px;border-radius:8px;text-align:center;min-width:90px;"><strong>المعالجة</strong><br><small>CPU (المعالج) + RAM (الذاكرة)</small></div>
-      <div style="font-size:1.4em;color:#666;">→</div>
-      <div style="background:#FF9800;color:#fff;padding:10px 14px;border-radius:8px;text-align:center;min-width:90px;"><strong>الإخراج</strong><br><small>Output Device — جهاز الخرج</small></div>
-      <div style="font-size:1.4em;color:#666;">→</div>
-      <div style="background:#9C27B0;color:#fff;padding:10px 14px;border-radius:8px;text-align:center;min-width:90px;"><strong>التخزين</strong><br><small>Secondary Storage — التخزين الثانوي</small></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;margin:12px 0;max-width:320px;margin-right:auto;margin-left:auto;">
+      <div style="background:#2196F3;color:#fff;padding:10px 14px;border-radius:8px;text-align:center;width:100%;"><strong>الإدخال</strong><br><small>Input Device — جهاز الدخل</small></div>
+      <div style="font-size:1.4em;color:#666;line-height:1;">↓</div>
+      <div style="background:#4CAF50;color:#fff;padding:10px 14px;border-radius:8px;text-align:center;width:100%;"><strong>المعالجة</strong><br><small>CPU (المعالج) + RAM (الذاكرة)</small></div>
+      <div style="font-size:1.4em;color:#666;line-height:1;">↓</div>
+      <div style="background:#FF9800;color:#fff;padding:10px 14px;border-radius:8px;text-align:center;width:100%;"><strong>الإخراج</strong><br><small>Output Device — جهاز الخرج</small></div>
+      <div style="font-size:1.4em;color:#666;line-height:1;">↓</div>
+      <div style="background:#9C27B0;color:#fff;padding:10px 14px;border-radius:8px;text-align:center;width:100%;"><strong>التخزين</strong><br><small>Secondary Storage — التخزين الثانوي</small></div>
     </div>
     <p style="color:#555;font-size:0.9em;margin:4px 0 16px;">المكونات والبرامج تكرر هذه الخطوات الأربعة باستمرار. ولإدارة الكل: نظام التشغيل.</p>
 
@@ -1167,26 +1207,29 @@ table tr:nth-child(even){background:#f9f9f9;}
       </div>
     </div>
 
-    <!-- قسم 6: خط زمني - الإقلاع + Fetch-Execute -->
-    <h3 style="color:#0f3460;margin-top:20px;">6. الإقلاع ودورة التنفيذ</h3>
-    <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:12px 0;">
-      <div style="background:#37474f;color:#fff;padding:10px 14px;border-radius:8px;text-align:center;"><strong>POST — اختبار التشغيل الأولي</strong><br><small>ROM — اختبار الأجهزة</small></div>
-      <div style="font-size:1.4em;color:#666;">→</div>
-      <div style="background:#455a64;color:#fff;padding:10px 14px;border-radius:8px;text-align:center;"><strong>Bootstrap Loader — محمّل الإقلاع</strong><br><small>ROM — يبحث عن OS</small></div>
-      <div style="font-size:1.4em;color:#666;">→</div>
-      <div style="background:#546e7a;color:#fff;padding:10px 14px;border-radius:8px;text-align:center;"><strong>تحميل OS</strong><br><small>من القرص للـ RAM</small></div>
-      <div style="font-size:1.4em;color:#666;">→</div>
-      <div style="background:#4CAF50;color:#fff;padding:10px 14px;border-radius:8px;text-align:center;"><strong>جاهز ✓</strong><br><small>OS يتحكم</small></div>
+    <!-- قسم 6: خط زمني - الإقلاع -->
+    <h3 style="color:#0f3460;margin-top:20px;">6. الإقلاع (Booting)</h3>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;margin:12px 0;max-width:320px;margin-right:auto;margin-left:auto;">
+      <div style="background:#37474f;color:#fff;padding:10px 14px;border-radius:8px;text-align:center;width:100%;"><strong>POST — اختبار التشغيل الأولي</strong><br><small>ROM — اختبار الأجهزة</small></div>
+      <div style="font-size:1.4em;color:#666;line-height:1;">↓</div>
+      <div style="background:#455a64;color:#fff;padding:10px 14px;border-radius:8px;text-align:center;width:100%;"><strong>Bootstrap Loader — محمّل الإقلاع</strong><br><small>ROM — يبحث عن OS</small></div>
+      <div style="font-size:1.4em;color:#666;line-height:1;">↓</div>
+      <div style="background:#546e7a;color:#fff;padding:10px 14px;border-radius:8px;text-align:center;width:100%;"><strong>تحميل OS</strong><br><small>من القرص للـ RAM</small></div>
+      <div style="font-size:1.4em;color:#666;line-height:1;">↓</div>
+      <div style="background:#4CAF50;color:#fff;padding:10px 14px;border-radius:8px;text-align:center;width:100%;"><strong>جاهز ✓</strong><br><small>OS يتحكم</small></div>
     </div>
-    <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:12px 0;">
-      <div style="background:#1a237e;color:#fff;padding:8px 12px;border-radius:6px;font-size:0.9em;text-align:center;"><strong>Fetch — إحضار</strong><br><small>إحضار الأمر</small></div>
-      <div style="font-size:1.2em;color:#666;">→</div>
-      <div style="background:#283593;color:#fff;padding:8px 12px;border-radius:6px;font-size:0.9em;text-align:center;"><strong>Decode — فك الشفرة</strong><br><small>فهم الأمر</small></div>
-      <div style="font-size:1.2em;color:#666;">→</div>
-      <div style="background:#303f9f;color:#fff;padding:8px 12px;border-radius:6px;font-size:0.9em;text-align:center;"><strong>Fetch Operands — إحضار المعاملات</strong><br><small>إحضار البيانات</small></div>
-      <div style="font-size:1.2em;color:#666;">→</div>
-      <div style="background:#3949ab;color:#fff;padding:8px 12px;border-radius:6px;font-size:0.9em;text-align:center;"><strong>Execute — التنفيذ</strong><br><small>التنفيذ</small></div>
-      <div style="font-size:1.2em;color:#666;">→ تكرار</div>
+
+    <!-- قسم 6ب: Fetch-Execute -->
+    <h3 style="color:#0f3460;margin-top:20px;">دورة التنفيذ (Fetch-Execute Cycle)</h3>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;margin:12px 0;max-width:320px;margin-right:auto;margin-left:auto;">
+      <div style="background:#1a237e;color:#fff;padding:8px 12px;border-radius:6px;font-size:0.9em;text-align:center;width:100%;"><strong>Fetch — إحضار</strong><br><small>إحضار الأمر</small></div>
+      <div style="font-size:1.2em;color:#666;line-height:1;">↓</div>
+      <div style="background:#283593;color:#fff;padding:8px 12px;border-radius:6px;font-size:0.9em;text-align:center;width:100%;"><strong>Decode — فك الشفرة</strong><br><small>فهم الأمر</small></div>
+      <div style="font-size:1.2em;color:#666;line-height:1;">↓</div>
+      <div style="background:#303f9f;color:#fff;padding:8px 12px;border-radius:6px;font-size:0.9em;text-align:center;width:100%;"><strong>Fetch Operands — إحضار المعاملات</strong><br><small>إحضار البيانات</small></div>
+      <div style="font-size:1.2em;color:#666;line-height:1;">↓</div>
+      <div style="background:#3949ab;color:#fff;padding:8px 12px;border-radius:6px;font-size:0.9em;text-align:center;width:100%;"><strong>Execute — التنفيذ</strong><br><small>التنفيذ</small></div>
+      <div style="font-size:1em;color:#666;font-weight:bold;margin-top:2px;">↺ تكرار</div>
     </div>
 
     <!-- قسم 7: تمثيل البيانات -->
@@ -1573,12 +1616,32 @@ table tr:nth-child(even){background:#f9f9f9;}
       </div>
     </div>
     <h3>مثال Stack (الأكوام) — استدعاء دالة</h3>
-    <div style="background:#f9f9f9;border-radius:10px;padding:14px;margin:10px 0;border-right:4px solid #E65100;">
-      <div style="display:flex;flex-direction:column;gap:8px;">
-        <div style="display:flex;gap:10px;align-items:flex-start;"><span style="background:#E65100;color:#fff;border-radius:50%;min-width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:0.85em;">1</span><span>الدالة أ تستدعي الدالة ب → <strong>دفع (Push)</strong> بيانات أ في الأكوام (Stack)</span></div>
-        <div style="display:flex;gap:10px;align-items:flex-start;"><span style="background:#E65100;color:#fff;border-radius:50%;min-width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:0.85em;">2</span><span>الدالة ب تبدأ التنفيذ → <strong>دفع (Push)</strong> بيانات ب في الأكوام (Stack)</span></div>
-        <div style="display:flex;gap:10px;align-items:flex-start;"><span style="background:#4CAF50;color:#fff;border-radius:50%;min-width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:0.85em;">3</span><span>الدالة ب تنتهي → <strong>سحب (Pop)</strong> بيانات ب من الأكوام (Stack)</span></div>
-        <div style="display:flex;gap:10px;align-items:flex-start;"><span style="background:#4CAF50;color:#fff;border-radius:50%;min-width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:0.85em;">4</span><span>العودة للدالة أ من حيث توقفت بالضبط ✓</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:16px;margin:12px 0;align-items:flex-start;">
+      <!-- العمود الأيمن: خطوات التنفيذ -->
+      <div style="flex:1;min-width:200px;">
+        <div style="font-weight:bold;color:#555;margin-bottom:8px;font-size:0.9em;">① الدالة أ تستدعي الدالة ب</div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:2px;margin-bottom:12px;">
+          <div style="background:#E65100;color:#fff;padding:7px 14px;border-radius:6px;width:100%;max-width:180px;text-align:center;font-size:0.88em;box-sizing:border-box;">بيانات ب — Push ↓</div>
+          <div style="background:#c0392b;color:#fff;padding:7px 14px;border-radius:6px;width:100%;max-width:180px;text-align:center;font-size:0.88em;box-sizing:border-box;">بيانات أ — Push ↓</div>
+          <div style="background:#7f8c8d;color:#fff;padding:5px 14px;border-radius:0 0 6px 6px;width:100%;max-width:180px;text-align:center;font-size:0.8em;box-sizing:border-box;">قاع الـ Stack</div>
+        </div>
+        <div style="font-weight:bold;color:#555;margin-bottom:8px;font-size:0.9em;">② الدالة ب تنتهي → Pop ↑</div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:2px;">
+          <div style="background:#4CAF50;color:#fff;padding:7px 14px;border-radius:6px;width:100%;max-width:180px;text-align:center;font-size:0.88em;box-sizing:border-box;">بيانات ب — Pop ↑ ✓</div>
+          <div style="background:#c0392b;color:#fff;padding:7px 14px;border-radius:6px;width:100%;max-width:180px;text-align:center;font-size:0.88em;box-sizing:border-box;">بيانات أ — تبقى</div>
+          <div style="background:#7f8c8d;color:#fff;padding:5px 14px;border-radius:0 0 6px 6px;width:100%;max-width:180px;text-align:center;font-size:0.8em;box-sizing:border-box;">قاع الـ Stack</div>
+        </div>
+      </div>
+      <!-- العمود الأيسر: القاعدة -->
+      <div style="flex:1;min-width:160px;background:#fff3e0;border-right:4px solid #E65100;border-radius:8px;padding:12px;">
+        <div style="font-weight:bold;color:#E65100;margin-bottom:8px;">القاعدة: LIFO</div>
+        <div style="font-size:0.88em;line-height:1.8;color:#555;">
+          آخر ما يدخل → أول ما يخرج<br>
+          <strong>Push</strong> = دفع (إضافة للأعلى)<br>
+          <strong>Pop</strong> = سحب (إزالة من الأعلى)<br>
+          الدالة ب دخلت أخيراً → خرجت أولاً<br>
+          ثم عادت أ من حيث توقفت ✓
+        </div>
       </div>
     </div>
 
@@ -1601,7 +1664,7 @@ table tr:nth-child(even){background:#f9f9f9;}
     <h2>4. حالات العملية (Process States)</h2>
     <!-- مخطط الانتقالات البصري -->
     <div style="background:#f5f5f5;border-radius:12px;padding:20px;margin:14px 0;overflow-x:auto;">
-      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;min-width:420px;">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;min-width:280px;">
         <!-- New -->
         <div style="background:#546e7a;color:#fff;padding:10px 28px;border-radius:8px;font-weight:bold;">New — جديدة</div>
         <div style="color:#888;font-size:0.85em;">↓ جاري الإعداد</div>
@@ -1805,16 +1868,16 @@ table tr:nth-child(even){background:#f9f9f9;}
 
     <!-- قسم 4: Timeline الحالات الخمس -->
     <h3 style="color:#0f3460;margin-top:20px;">4. دورة حياة العملية — الحالات الخمس</h3>
-    <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:12px 0;">
-      <div style="background:#546e7a;color:#fff;padding:9px 12px;border-radius:8px;text-align:center;min-width:80px;"><strong>New</strong><br><small>جديدة</small></div>
-      <div style="font-size:1.2em;color:#999;">→</div>
-      <div style="background:#1565C0;color:#fff;padding:9px 12px;border-radius:8px;text-align:center;min-width:80px;"><strong>Ready</strong><br><small>جاهزة</small></div>
-      <div style="font-size:1.2em;color:#999;">↔</div>
-      <div style="background:#b71c1c;color:#fff;padding:9px 12px;border-radius:8px;text-align:center;min-width:80px;"><strong>Running</strong><br><small>جارية</small></div>
-      <div style="font-size:1.2em;color:#999;">↔</div>
-      <div style="background:#E65100;color:#fff;padding:9px 12px;border-radius:8px;text-align:center;min-width:80px;"><strong>Waiting</strong><br><small>مجمدة</small></div>
-      <div style="font-size:1.2em;color:#999;">↓</div>
-      <div style="background:#2e7d32;color:#fff;padding:9px 12px;border-radius:8px;text-align:center;min-width:80px;"><strong>Terminated</strong><br><small>منتهية</small></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:3px;margin:12px 0;max-width:280px;margin-right:auto;margin-left:auto;">
+      <div style="background:#546e7a;color:#fff;padding:9px 12px;border-radius:8px;text-align:center;width:100%;"><strong>New</strong> — جديدة</div>
+      <div style="font-size:1.2em;color:#999;line-height:1;">↓</div>
+      <div style="background:#1565C0;color:#fff;padding:9px 12px;border-radius:8px;text-align:center;width:100%;"><strong>Ready</strong> — جاهزة</div>
+      <div style="font-size:1.2em;color:#999;line-height:1;">↕ (جدولة)</div>
+      <div style="background:#b71c1c;color:#fff;padding:9px 12px;border-radius:8px;text-align:center;width:100%;"><strong>Running</strong> — جارية</div>
+      <div style="font-size:1.2em;color:#999;line-height:1;">↓ (I/O)</div>
+      <div style="background:#E65100;color:#fff;padding:9px 12px;border-radius:8px;text-align:center;width:100%;"><strong>Waiting</strong> — مجمدة → تعود لـ Ready</div>
+      <div style="font-size:1.2em;color:#999;line-height:1;">↓ (انتهاء)</div>
+      <div style="background:#2e7d32;color:#fff;padding:9px 12px;border-radius:8px;text-align:center;width:100%;"><strong>Terminated</strong> — منتهية</div>
     </div>
     <div class="info-box" style="margin:6px 0 10px;">💡 <strong>قاعدة مهمة:</strong> Waiting لا تنتقل مباشرة لـ Running — تعود أولاً لـ Ready وتنتظر دورها في الجدولة.</div>
     <!-- مقارنة Ready vs Waiting -->
@@ -1833,10 +1896,12 @@ table tr:nth-child(even){background:#f9f9f9;}
 
     <!-- قسم 5: Context Switching -->
     <h3 style="color:#0f3460;margin-top:20px;">5. تبديل السياق (Context Switching)</h3>
-    <div style="display:flex;align-items:center;gap:0;margin:10px 0;flex-wrap:wrap;">
-      <div style="background:#1565C0;color:#fff;padding:10px 14px;border-radius:8px 0 0 8px;text-align:center;"><strong>حفظ</strong><br><small>PC + سجلات + ذاكرة → PCB القديم</small></div>
-      <div style="background:#546e7a;color:#fff;padding:10px 14px;text-align:center;font-size:0.85em;"><strong>تبديل</strong></div>
-      <div style="background:#4CAF50;color:#fff;padding:10px 14px;border-radius:0 8px 8px 0;text-align:center;"><strong>تحميل</strong><br><small>PC + سجلات + ذاكرة ← PCB الجديد</small></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;margin:10px 0;max-width:300px;margin-right:auto;margin-left:auto;">
+      <div style="background:#1565C0;color:#fff;padding:10px 14px;border-radius:8px;text-align:center;width:100%;box-sizing:border-box;"><strong>حفظ</strong><br><small>PC + سجلات + ذاكرة → PCB القديم</small></div>
+      <div style="font-size:1.2em;color:#546e7a;line-height:1;">↓</div>
+      <div style="background:#546e7a;color:#fff;padding:6px 14px;border-radius:8px;text-align:center;width:100%;box-sizing:border-box;font-size:0.85em;"><strong>تبديل العملية</strong></div>
+      <div style="font-size:1.2em;color:#546e7a;line-height:1;">↓</div>
+      <div style="background:#4CAF50;color:#fff;padding:10px 14px;border-radius:8px;text-align:center;width:100%;box-sizing:border-box;"><strong>تحميل</strong><br><small>PC + سجلات + ذاكرة ← PCB الجديد</small></div>
     </div>
     <p style="color:#555;font-size:0.9em;">التكلفة: وقت التبديل وقت ضائع — المعالج لا ينجز عملاً مفيداً خلاله. كلما زادت التبديلات، زاد الوقت الضائع → يجب التوازن في اختيار مدة الوقت المخصصة (Time Slice).</p>
 
@@ -2173,10 +2238,10 @@ table tr:nth-child(even){background:#f9f9f9;}
 
     <div class="mcq-card" id="l3q9">
       <div class="mcq-num">السؤال 9 / 10</div>
-      <div class="mcq-q">عند إنهاء عملية الأب بشكل غير متوقع في Linux، ماذا يحدث للعملية الطفل؟</div>
-      <button class="mcq-opt" onclick="checkMCQ(this,false,'l3q9')">أ) تُنهى الطفل تلقائياً</button>
-      <button class="mcq-opt" onclick="checkMCQ(this,true,'l3q9')">ب) تنتقل الطفل لعملية init لتصبح أبها الجديد</button>
-      <button class="mcq-opt" onclick="checkMCQ(this,false,'l3q9')">ج) الطفل تتجمد في حالة Waiting</button>
+      <div class="mcq-q">ما الذي يحدث عند إنهاء عملية الأب قبل إنهاء عملية الطفل (Cascading Termination)؟</div>
+      <button class="mcq-opt" onclick="checkMCQ(this,false,'l3q9')">أ) الطفل تكمل تنفيذها بشكل مستقل</button>
+      <button class="mcq-opt" onclick="checkMCQ(this,true,'l3q9')">ب) نظام التشغيل يُنهي جميع العمليات التابعة للأب تلقائياً</button>
+      <button class="mcq-opt" onclick="checkMCQ(this,false,'l3q9')">ج) الطفل تنتقل لحالة Waiting</button>
       <button class="mcq-opt" onclick="checkMCQ(this,false,'l3q9')">د) لا يحدث شيء للطفل</button>
       <div class="mcq-feedback" id="fb-l3q9"></div>
     </div>
@@ -2232,7 +2297,7 @@ table tr:nth-child(even){background:#f9f9f9;}
         <p style="font-size:13px;color:#333;margin:0 0 4px;">فترة تقضيها العملية <strong>داخل المعالج</strong></p>
         <p style="font-size:13px;color:#555;margin:0;">تقوم بحوسبة ومعالجة بيانات</p>
       </div>
-      <div style="flex:0;display:flex;align-items:center;font-size:22px;color:#999;padding:0 4px;">⟺</div>
+      <div class="comp-arrow" style="flex:0;display:flex;align-items:center;font-size:22px;color:#999;padding:0 4px;"><span class="arrow-h">⟺</span><span class="arrow-v" style="display:none;">⇕</span></div>
       <div style="flex:1;min-width:200px;background:#fff3e0;border-radius:8px;padding:14px;border-right:4px solid #FF9800;">
         <p style="font-weight:800;color:#e65100;margin:0 0 6px;">I/O Burst — دفقة الإدخال/الإخراج</p>
         <p style="font-size:13px;color:#333;margin:0 0 4px;">فترة تنتظرها العملية <strong>خارج المعالج</strong></p>
@@ -2306,7 +2371,56 @@ table tr:nth-child(even){background:#f9f9f9;}
     </div>
 
     <div class="divider"></div>
-    <h2>6. خوارزمية FCFS (First Come, First Served — الأول يُخدم أولاً)</h2>
+    <h2>6. كيف نحسب الإنتاجية (Throughput)؟</h2>
+    <p>الإنتاجية تقيس <strong>كم عملية أنجز النظام في كل وحدة زمن</strong>. كلما كانت أعلى كان النظام أكفأ.</p>
+
+    <!-- المعادلة البصرية -->
+    <div style="background:#e8f5e9;border-radius:10px;padding:14px 16px;margin:12px 0;border-right:4px solid #2E7D32;">
+      <div style="font-weight:700;font-size:15px;color:#1b5e20;margin-bottom:10px;">📐 المعادلة</div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:0.9em;direction:rtl;flex-wrap:wrap;">
+        <span style="background:#2E7D32;color:#fff;padding:5px 14px;border-radius:6px;font-weight:700;font-size:15px;">الإنتاجية</span>
+        <span style="font-weight:700;font-size:16px;color:#555;">=</span>
+        <span style="background:#e8f5e9;color:#1b5e20;padding:5px 14px;border-radius:6px;border:1.5px solid #4CAF50;font-weight:700;">عدد العمليات المكتملة</span>
+        <span style="font-weight:900;font-size:18px;color:#555;">÷</span>
+        <span style="background:#ffebee;color:#c62828;padding:5px 14px;border-radius:6px;border:1.5px solid #ef9a9a;font-weight:700;">زمن انتهاء آخر عملية</span>
+      </div>
+    </div>
+
+    <!-- خطوات الاستخراج -->
+    <div style="display:flex;flex-direction:column;gap:8px;margin:12px 0;">
+      <div style="background:#fff;border-radius:8px;padding:10px 14px;border:1px solid #ddd;border-right:4px solid #1565C0;">
+        <span style="font-weight:700;color:#1565C0;">الخطوة 1:</span> عدّ عدد العمليات في المسألة (P1، P2، P3 ... إلخ)
+        <div style="font-size:12px;color:#888;margin-top:3px;">مثال: إذا كان عندك P1، P2، P3 → العدد = 3</div>
+      </div>
+      <div style="background:#fff;border-radius:8px;padding:10px 14px;border:1px solid #ddd;border-right:4px solid #E65100;">
+        <span style="font-weight:700;color:#E65100;">الخطوة 2:</span> من مخطط Gantt، اقرأ الرقم الأخير على المحور الزمني (نهاية آخر شريط)
+        <div style="font-size:12px;color:#888;margin-top:3px;">هذا هو الزمن الكلي الذي احتاجه النظام لإنجاز جميع العمليات</div>
+      </div>
+      <div style="background:#fff;border-radius:8px;padding:10px 14px;border:1px solid #ddd;border-right:4px solid #2E7D32;">
+        <span style="font-weight:700;color:#2E7D32;">الخطوة 3:</span> اقسم العدد على الزمن
+        <div style="font-size:12px;color:#888;margin-top:3px;">النتيجة بوحدة "عملية/ms" — كلما كانت أكبر كان النظام أسرع</div>
+      </div>
+    </div>
+
+    <!-- جدول مقارنة نتائج الإنتاجية -->
+    <div style="overflow-x:auto;margin:12px 0;">
+      <table style="font-size:13px;min-width:320px;">
+        <tr style="background:#0f3460;color:#fff;">
+          <th>الخوارزمية</th>
+          <th>عدد العمليات</th>
+          <th>الزمن الكلي</th>
+          <th>الإنتاجية</th>
+        </tr>
+        <tr><td>FCFS</td><td>3</td><td>30 ms</td><td style="color:#2E7D32;font-weight:700;">0.10 عملية/ms</td></tr>
+        <tr><td>SJF</td><td>4</td><td>18 ms</td><td style="color:#2E7D32;font-weight:700;">0.22 عملية/ms</td></tr>
+        <tr><td>Priority</td><td>5</td><td>19 ms</td><td style="color:#2E7D32;font-weight:700;">0.26 عملية/ms</td></tr>
+        <tr><td>Round Robin</td><td>3</td><td>30 ms</td><td style="color:#2E7D32;font-weight:700;">0.10 عملية/ms</td></tr>
+      </table>
+    </div>
+    <div class="warn-box">⚠️ <strong>ملاحظة:</strong> الإنتاجية وحدها لا تكفي لتقييم الخوارزمية — يجب مقارنة جميع المعايير معاً (الانتظار، الإكمال، الإنتاجية).</div>
+
+    <div class="divider"></div>
+    <h2>7. خوارزمية FCFS (First Come, First Served — الأول يُخدم أولاً)</h2>
     <p><strong>المبدأ:</strong> تنفذ العمليات بترتيب وصولها إلى صف الانتظار.</p>
     <div style="display:flex;gap:12px;flex-wrap:wrap;margin:10px 0;">
       <div style="flex:1;min-width:160px;background:#e8f5e9;border-radius:8px;padding:12px;border-right:3px solid #4CAF50;">
@@ -2324,21 +2438,67 @@ table tr:nth-child(even){background:#f9f9f9;}
       </div>
     </div>
     <h3>مثال عملي على FCFS</h3>
-    <pre>العملية | وقت الوصول | وقت التنفيذ (Burst)
---------|------------|--------------------
-P1      |     0      |        24
-P2      |     3      |         3
-P3      |     0      |         3
-
-ترتيب الوصول: P1, P3, P2
-مخطط Gantt:
-P1: 0 ─────────────────────→ 24
-P3:                           24 → 27
-P2:                                27 → 30
-
-زمن الانتظار (Waiting Time):
-  P1 = 0       P3 = 24 - 0 = 24       P2 = 27 - 3 = 24
-متوسط زمن الانتظار = (0 + 24 + 24) / 3 = 16 ms</pre>
+    <!-- جدول البيانات -->
+    <div style="overflow-x:auto;margin:10px 0;">
+      <table style="font-size:13px;min-width:280px;">
+        <tr><th>العملية</th><th>وقت الوصول</th><th>Burst Time</th></tr>
+        <tr><td>P1</td><td>0</td><td>24</td></tr>
+        <tr><td>P2</td><td>3</td><td>3</td></tr>
+        <tr><td>P3</td><td>0</td><td>3</td></tr>
+      </table>
+    </div>
+    <p style="font-size:13px;color:#555;margin:6px 0;">ترتيب الوصول: P1, P3, P2</p>
+    <!-- مخطط Gantt مرئي -->
+    <div style="margin:12px 0;">
+      <div style="font-weight:700;font-size:13px;color:#0f3460;margin-bottom:6px;">مخطط Gantt:</div>
+      <div style="direction:ltr;width:100%;box-sizing:border-box;">
+        <div style="display:flex;width:100%;height:40px;border-radius:6px;overflow:hidden;border:1px solid #ccc;box-sizing:border-box;">
+          <div style="flex:24;background:#1565C0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;">P1</div>
+          <div style="flex:3;background:#E65100;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:12px;">P3</div>
+          <div style="flex:3;background:#2E7D32;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:12px;">P2</div>
+        </div>
+        <div style="display:flex;width:100%;font-size:11px;color:#555;margin-top:3px;box-sizing:border-box;">
+          <div style="flex:24;text-align:left;">0</div>
+          <div style="flex:3;text-align:left;">24</div>
+          <div style="flex:3;text-align:left;">27</div>
+          <div style="flex:0 0 auto;padding-left:1px;">30</div>
+        </div>
+      </div>
+    </div>
+    <!-- بطاقة خطوات الحل -->
+    <div style="background:#e3f2fd;border-radius:8px;padding:10px 14px;font-size:13px;color:#0d47a1;margin:10px 0;border-right:4px solid #1565C0;">
+      <div style="font-weight:700;margin-bottom:8px;font-size:14px;">🧮 كيف نحسب؟ — مصدر كل رقم</div>
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <div style="background:#fff;border-radius:6px;padding:7px 10px;border-right:3px solid #1565C0;">
+          <span style="font-weight:700;color:#1565C0;">الخطوة 1 — من الجدول:</span> نأخذ <strong>وقت الوصول (Arrival)</strong> و<strong>Burst Time</strong> لكل عملية
+        </div>
+        <div style="background:#fff;border-radius:6px;padding:7px 10px;border-right:3px solid #E65100;">
+          <span style="font-weight:700;color:#E65100;">الخطوة 2 — من مخطط Gantt:</span> نقرأ <strong>متى بدأت</strong> كل عملية (الرقم على اليسار من شريطها) و<strong>متى انتهت</strong> (الرقم على يمين شريطها)
+        </div>
+        <div style="background:#fff;border-radius:6px;padding:7px 10px;border-right:3px solid #2E7D32;">
+          <span style="font-weight:700;color:#2E7D32;">الخطوة 3 — الحساب:</span>
+          <span style="display:block;margin-top:3px;">زمن الانتظار = <strong>بداية التنفيذ</strong> (من Gantt) − <strong>وقت الوصول</strong> (من الجدول)</span>
+          <span style="display:block;">زمن الإكمال = <strong>وقت الانتهاء</strong> (من Gantt) − <strong>وقت الوصول</strong> (من الجدول)</span>
+        </div>
+      </div>
+    </div>
+    <!-- النتائج -->
+    <div style="background:#f5f5f5;border-radius:8px;padding:10px 14px;font-size:13px;color:#333;line-height:2;">
+      <div style="font-weight:700;border-bottom:1px solid #ddd;padding-bottom:4px;margin-bottom:6px;">زمن الانتظار = بداية التنفيذ (Gantt) − وقت الوصول (الجدول)</div>
+      <div dir="ltr">P1 = 0 − 0 = <strong>0</strong></div>
+      <div dir="ltr">P3 = 24 − 0 = <strong>24</strong></div>
+      <div dir="ltr">P2 = 27 − 3 = <strong>24</strong></div>
+      <div dir="ltr"><strong>متوسط = (0 + 24 + 24) ÷ 3 = <span style="color:#c62828;">16 ms</span></strong></div>
+      <div style="border-top:1px solid #ddd;margin:8px 0;"></div>
+      <div style="font-weight:700;border-bottom:1px solid #ddd;padding-bottom:4px;margin-bottom:6px;">زمن الإكمال = وقت الانتهاء (Gantt) − وقت الوصول (الجدول)</div>
+      <div dir="ltr">P1 = 24 − 0 = <strong>24</strong></div>
+      <div dir="ltr">P3 = 27 − 0 = <strong>27</strong></div>
+      <div dir="ltr">P2 = 30 − 3 = <strong>27</strong></div>
+      <div dir="ltr"><strong>متوسط = (24 + 27 + 27) ÷ 3 = <span style="color:#1565C0;">26 ms</span></strong></div>
+      <div style="border-top:1px solid #ddd;margin:8px 0;"></div>
+      <div style="font-weight:700;border-bottom:1px solid #ddd;padding-bottom:4px;margin-bottom:6px;">الإنتاجية (Throughput) = عدد العمليات ÷ الزمن الكلي</div>
+      <div dir="ltr">3 ÷ 30 = <span style="color:#2E7D32;font-weight:700;">0.1 عملية/ms</span></div>
+    </div>
 
     <div class="divider"></div>
     <h2>7. خوارزمية SJF (Shortest Job First — الأقصر أولاً)</h2>
@@ -2369,22 +2529,72 @@ P2:                                27 → 30
       </div>
     </div>
     <h3>مثال Non-preemptive SJF</h3>
-    <pre>العملية | وقت الوصول | وقت التنفيذ (Burst)
---------|------------|--------------------
-P1      |     0      |        10
-P2      |     2      |         3
-P3      |     4      |         1
-P4      |     5      |         4
-
-مخطط Gantt:
-P1: 0 ──────────→ 10
-P3: 10 → 11
-P2: 11 ──→ 14
-P4: 14 ────→ 18
-
-زمن الانتظار (Waiting Time):
-P1=0  P2=(11-2)=9  P3=(10-4)=6  P4=(14-5)=9
-متوسط = (0+9+6+9) / 4 = 6 ms</pre>
+    <div style="overflow-x:auto;margin:10px 0;">
+      <table style="font-size:13px;min-width:280px;">
+        <tr><th>العملية</th><th>وقت الوصول</th><th>Burst Time</th></tr>
+        <tr><td>P1</td><td>0</td><td>10</td></tr>
+        <tr><td>P2</td><td>2</td><td>3</td></tr>
+        <tr><td>P3</td><td>4</td><td>1</td></tr>
+        <tr><td>P4</td><td>5</td><td>4</td></tr>
+      </table>
+    </div>
+    <div style="margin:12px 0;">
+      <div style="font-weight:700;font-size:13px;color:#0f3460;margin-bottom:6px;">مخطط Gantt:</div>
+      <div style="direction:ltr;width:100%;box-sizing:border-box;">
+        <div style="display:flex;width:100%;height:40px;border-radius:6px;overflow:hidden;border:1px solid #ccc;box-sizing:border-box;">
+          <!-- P1: 0→10 = 10/18 -->
+          <div style="flex:10;background:#1565C0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;">P1</div>
+          <!-- P3: 10→11 = 1/18 -->
+          <div style="flex:1;background:#6a1b9a;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:10px;">P3</div>
+          <!-- P2: 11→14 = 3/18 -->
+          <div style="flex:3;background:#E65100;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:12px;">P2</div>
+          <!-- P4: 14→18 = 4/18 -->
+          <div style="flex:4;background:#2E7D32;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:12px;">P4</div>
+        </div>
+        <div style="display:flex;width:100%;font-size:11px;color:#555;margin-top:3px;box-sizing:border-box;">
+          <div style="flex:10;text-align:left;">0</div>
+          <div style="flex:1;text-align:left;">10</div>
+          <div style="flex:3;text-align:left;">11</div>
+          <div style="flex:4;text-align:left;">14</div>
+          <div style="flex:0 0 auto;padding-left:1px;">18</div>
+        </div>
+      </div>
+    </div>
+    <!-- بطاقة خطوات الحل -->
+    <div style="background:#e3f2fd;border-radius:8px;padding:10px 14px;font-size:13px;color:#0d47a1;margin:10px 0;border-right:4px solid #1565C0;">
+      <div style="font-weight:700;margin-bottom:8px;font-size:14px;">🧮 كيف نحسب؟ — مصدر كل رقم</div>
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <div style="background:#fff;border-radius:6px;padding:7px 10px;border-right:3px solid #1565C0;">
+          <span style="font-weight:700;color:#1565C0;">الخطوة 1 — من الجدول:</span> نأخذ <strong>وقت الوصول (Arrival)</strong> لكل عملية — هذا هو الرقم المطروح
+        </div>
+        <div style="background:#fff;border-radius:6px;padding:7px 10px;border-right:3px solid #E65100;">
+          <span style="font-weight:700;color:#E65100;">الخطوة 2 — من مخطط Gantt:</span> نقرأ <strong>متى بدأت</strong> كل عملية و<strong>متى انتهت</strong> — هذان هما الأرقام الأولى في كل طرح
+        </div>
+        <div style="background:#fff;border-radius:6px;padding:7px 10px;border-right:3px solid #2E7D32;">
+          <span style="font-weight:700;color:#2E7D32;">الخطوة 3 — الحساب:</span>
+          <span style="display:block;margin-top:3px;">زمن الانتظار = <strong>بداية التنفيذ</strong> (من Gantt) − <strong>وقت الوصول</strong> (من الجدول)</span>
+          <span style="display:block;">زمن الإكمال = <strong>وقت الانتهاء</strong> (من Gantt) − <strong>وقت الوصول</strong> (من الجدول)</span>
+        </div>
+      </div>
+    </div>
+    <div style="background:#f5f5f5;border-radius:8px;padding:10px 14px;font-size:13px;color:#333;line-height:2;">
+      <div style="font-weight:700;border-bottom:1px solid #ddd;padding-bottom:4px;margin-bottom:6px;">زمن الانتظار = بداية التنفيذ (Gantt) − وقت الوصول (الجدول)</div>
+      <div dir="ltr">P1 = 0 − 0 = <strong>0</strong></div>
+      <div dir="ltr">P3 = 10 − 4 = <strong>6</strong></div>
+      <div dir="ltr">P2 = 11 − 2 = <strong>9</strong></div>
+      <div dir="ltr">P4 = 14 − 5 = <strong>9</strong></div>
+      <div dir="ltr"><strong>متوسط = (0 + 6 + 9 + 9) ÷ 4 = <span style="color:#c62828;">6 ms</span></strong></div>
+      <div style="border-top:1px solid #ddd;margin:8px 0;"></div>
+      <div style="font-weight:700;border-bottom:1px solid #ddd;padding-bottom:4px;margin-bottom:6px;">زمن الإكمال = وقت الانتهاء (Gantt) − وقت الوصول (الجدول)</div>
+      <div dir="ltr">P1 = 10 − 0 = <strong>10</strong></div>
+      <div dir="ltr">P3 = 11 − 4 = <strong>7</strong></div>
+      <div dir="ltr">P2 = 14 − 2 = <strong>12</strong></div>
+      <div dir="ltr">P4 = 18 − 5 = <strong>13</strong></div>
+      <div dir="ltr"><strong>متوسط = (10 + 7 + 12 + 13) ÷ 4 = <span style="color:#1565C0;">10.5 ms</span></strong></div>
+      <div style="border-top:1px solid #ddd;margin:8px 0;"></div>
+      <div style="font-weight:700;border-bottom:1px solid #ddd;padding-bottom:4px;margin-bottom:6px;">الإنتاجية (Throughput) = عدد العمليات ÷ الزمن الكلي</div>
+      <div dir="ltr">4 ÷ 18 = <span style="color:#2E7D32;font-weight:700;">0.22 عملية/ms</span></div>
+    </div>
 
     <div class="divider"></div>
     <h2>8. خوارزمية الأولوية (Priority Scheduling)</h2>
@@ -2401,20 +2611,78 @@ P1=0  P2=(11-2)=9  P3=(10-4)=6  P4=(14-5)=9
       </div>
     </div>
     <h3>مثال Priority Scheduling</h3>
-    <pre>العملية | الأولوية | وقت التنفيذ (Burst)
---------|----------|--------------------
-P2      |    1     |    1   ← أعلى أولوية
-P5      |    2     |    5
-P1      |    3     |   10
-P3      |    3     |    2
-P4      |    4     |    1   ← أدنى أولوية
-
-مخطط Gantt:
-P2: 0→1   P5: 1→6   P1: 6→16   P3: 16→18   P4: 18→19
-
-زمن الانتظار (Waiting Time):
-P1=6  P2=0  P3=16  P4=18  P5=1
-متوسط = (6+0+16+18+1)/5 = 8.2 ms</pre>
+    <div style="overflow-x:auto;margin:10px 0;">
+      <table style="font-size:13px;min-width:280px;">
+        <tr><th>العملية</th><th>الأولوية</th><th>Burst Time</th></tr>
+        <tr><td>P2</td><td>1 ← أعلى</td><td>1</td></tr>
+        <tr><td>P5</td><td>2</td><td>5</td></tr>
+        <tr><td>P1</td><td>3</td><td>10</td></tr>
+        <tr><td>P3</td><td>3</td><td>2</td></tr>
+        <tr><td>P4</td><td>4 ← أدنى</td><td>1</td></tr>
+      </table>
+    </div>
+    <div style="margin:12px 0;">
+      <div style="font-weight:700;font-size:13px;color:#0f3460;margin-bottom:6px;">مخطط Gantt:</div>
+      <div style="direction:ltr;width:100%;box-sizing:border-box;">
+        <div style="display:flex;width:100%;height:40px;border-radius:6px;overflow:hidden;border:1px solid #ccc;box-sizing:border-box;">
+          <!-- P2: 0→1 = 1/19 -->
+          <div style="flex:1;background:#c62828;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:10px;">P2</div>
+          <!-- P5: 1→6 = 5/19 -->
+          <div style="flex:5;background:#E65100;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:12px;">P5</div>
+          <!-- P1: 6→16 = 10/19 -->
+          <div style="flex:10;background:#1565C0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;">P1</div>
+          <!-- P3: 16→18 = 2/19 -->
+          <div style="flex:2;background:#6a1b9a;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:11px;">P3</div>
+          <!-- P4: 18→19 = 1/19 -->
+          <div style="flex:1;background:#2E7D32;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:10px;">P4</div>
+        </div>
+        <div style="display:flex;width:100%;font-size:11px;color:#555;margin-top:3px;box-sizing:border-box;">
+          <div style="flex:1;text-align:left;">0</div>
+          <div style="flex:5;text-align:left;">1</div>
+          <div style="flex:10;text-align:left;">6</div>
+          <div style="flex:2;text-align:left;">16</div>
+          <div style="flex:1;text-align:left;">18</div>
+          <div style="flex:0 0 auto;padding-left:1px;">19</div>
+        </div>
+      </div>
+    </div>
+    <!-- بطاقة خطوات الحل -->
+    <div style="background:#e3f2fd;border-radius:8px;padding:10px 14px;font-size:13px;color:#0d47a1;margin:10px 0;border-right:4px solid #1565C0;">
+      <div style="font-weight:700;margin-bottom:8px;font-size:14px;">🧮 كيف نحسب؟ — مصدر كل رقم</div>
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <div style="background:#fff;border-radius:6px;padding:7px 10px;border-right:3px solid #1565C0;">
+          <span style="font-weight:700;color:#1565C0;">الخطوة 1 — من الجدول:</span> نأخذ <strong>وقت الوصول (Arrival)</strong> لكل عملية — في هذا المثال جميع العمليات وصلت في الوقت 0
+        </div>
+        <div style="background:#fff;border-radius:6px;padding:7px 10px;border-right:3px solid #E65100;">
+          <span style="font-weight:700;color:#E65100;">الخطوة 2 — من مخطط Gantt:</span> نقرأ <strong>متى بدأت</strong> كل عملية و<strong>متى انتهت</strong> — الترتيب حسب الأولوية (رقم أقل = أهمية أعلى)
+        </div>
+        <div style="background:#fff;border-radius:6px;padding:7px 10px;border-right:3px solid #2E7D32;">
+          <span style="font-weight:700;color:#2E7D32;">الخطوة 3 — الحساب:</span>
+          <span style="display:block;margin-top:3px;">زمن الانتظار = <strong>بداية التنفيذ</strong> (من Gantt) − <strong>وقت الوصول</strong> (من الجدول)</span>
+          <span style="display:block;">زمن الإكمال = <strong>وقت الانتهاء</strong> (من Gantt) − <strong>وقت الوصول</strong> (من الجدول)</span>
+        </div>
+      </div>
+    </div>
+    <div style="background:#f5f5f5;border-radius:8px;padding:10px 14px;font-size:13px;color:#333;line-height:2;">
+      <div style="font-weight:700;border-bottom:1px solid #ddd;padding-bottom:4px;margin-bottom:6px;">زمن الانتظار = بداية التنفيذ (Gantt) − وقت الوصول (الجدول)</div>
+      <div dir="ltr">P2 = 0 − 0 = <strong>0</strong></div>
+      <div dir="ltr">P5 = 1 − 0 = <strong>1</strong></div>
+      <div dir="ltr">P1 = 6 − 0 = <strong>6</strong></div>
+      <div dir="ltr">P3 = 16 − 0 = <strong>16</strong></div>
+      <div dir="ltr">P4 = 18 − 0 = <strong>18</strong></div>
+      <div dir="ltr"><strong>متوسط = (0 + 1 + 6 + 16 + 18) ÷ 5 = <span style="color:#c62828;">8.2 ms</span></strong></div>
+      <div style="border-top:1px solid #ddd;margin:8px 0;"></div>
+      <div style="font-weight:700;border-bottom:1px solid #ddd;padding-bottom:4px;margin-bottom:6px;">زمن الإكمال = وقت الانتهاء (Gantt) − وقت الوصول (الجدول)</div>
+      <div dir="ltr">P2 = 1 − 0 = <strong>1</strong></div>
+      <div dir="ltr">P5 = 6 − 0 = <strong>6</strong></div>
+      <div dir="ltr">P1 = 16 − 0 = <strong>16</strong></div>
+      <div dir="ltr">P3 = 18 − 0 = <strong>18</strong></div>
+      <div dir="ltr">P4 = 19 − 0 = <strong>19</strong></div>
+      <div dir="ltr"><strong>متوسط = (1 + 6 + 16 + 18 + 19) ÷ 5 = <span style="color:#1565C0;">12 ms</span></strong></div>
+      <div style="border-top:1px solid #ddd;margin:8px 0;"></div>
+      <div style="font-weight:700;border-bottom:1px solid #ddd;padding-bottom:4px;margin-bottom:6px;">الإنتاجية (Throughput) = عدد العمليات ÷ الزمن الكلي</div>
+      <div dir="ltr">5 ÷ 19 = <span style="color:#2E7D32;font-weight:700;">0.26 عملية/ms</span></div>
+    </div>
 
     <div class="divider"></div>
     <h2>9. خوارزمية Round Robin — المشاركة الزمنية</h2>
@@ -2440,33 +2708,93 @@ P1=6  P2=0  P3=16  P4=18  P5=1
         <p style="font-weight:700;color:#b71c1c;margin:0 0 4px;">Quantum صغير جداً</p>
         <p style="font-size:12px;color:#333;margin:0;">استجابة سريعة ✓<br>Overhead ضخم ✗</p>
       </div>
-      <div style="flex:0;display:flex;align-items:center;font-size:20px;color:#999;padding:0 4px;">⟺</div>
+      <div class="comp-arrow" style="flex:0;display:flex;align-items:center;font-size:20px;color:#999;padding:0 4px;"><span class="arrow-h">⟺</span><span class="arrow-v" style="display:none;">⇕</span></div>
       <div style="flex:1;min-width:140px;background:#e8f5e9;border-radius:8px;padding:10px;border-top:3px solid #4CAF50;text-align:center;">
         <p style="font-weight:700;color:#1b5e20;margin:0 0 4px;">Quantum متوسط (20ms)</p>
         <p style="font-size:12px;color:#333;margin:0;">توازن جيد ✓</p>
       </div>
-      <div style="flex:0;display:flex;align-items:center;font-size:20px;color:#999;padding:0 4px;">⟺</div>
+      <div class="comp-arrow" style="flex:0;display:flex;align-items:center;font-size:20px;color:#999;padding:0 4px;"><span class="arrow-h">⟺</span><span class="arrow-v" style="display:none;">⇕</span></div>
       <div style="flex:1;min-width:140px;background:#ffebee;border-radius:8px;padding:10px;border-top:3px solid #f44336;text-align:center;">
         <p style="font-weight:700;color:#b71c1c;margin:0 0 4px;">Quantum كبير جداً</p>
         <p style="font-size:12px;color:#333;margin:0;">Overhead قليل ✓<br>استجابة بطيئة ✗</p>
       </div>
     </div>
     <h3>مثال Round Robin (Quantum = 4)</h3>
-    <pre>العملية | وقت التنفيذ (Burst)
---------|--------------------
-P1      |        24
-P2      |         3
-P3      |         3
-
-مخطط Gantt:
-P1: 0→4   P2: 4→7   P3: 7→11
-P1: 11→15   P1: 15→19   P1: 19→23   P1: 23→27   P1: 27→30
-
-زمن الانتظار (Waiting Time):
-P1 = 6+4+4+4+4 = 22... (أو: Turnaround - Burst = 30-24 = 6 خطأ لكن المثال الصحيح)
-P2 = 4 - 0 = 1 (انتظر 4ms قبل بدء التنفيذ)
-P3 = 7 - 0 = 4 (انتظر 7ms قبل بدء التنفيذ)
-متوسط = (مجموع أوقات الانتظار) / عدد العمليات</pre>
+    <div style="overflow-x:auto;margin:10px 0;">
+      <table style="font-size:13px;min-width:220px;">
+        <tr><th>العملية</th><th>Burst Time</th></tr>
+        <tr><td>P1</td><td>24</td></tr>
+        <tr><td>P2</td><td>3</td></tr>
+        <tr><td>P3</td><td>3</td></tr>
+      </table>
+    </div>
+    <div style="margin:12px 0;">
+      <div style="font-weight:700;font-size:13px;color:#0f3460;margin-bottom:6px;">مخطط Gantt (Quantum=4):</div>
+      <div style="direction:ltr;width:100%;box-sizing:border-box;">
+        <div style="display:flex;width:100%;height:40px;border-radius:6px;overflow:hidden;border:1px solid #ccc;box-sizing:border-box;">
+          <!-- P1: 0→4 -->
+          <div style="flex:4;background:#1565C0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:11px;">P1</div>
+          <!-- P2: 4→7 -->
+          <div style="flex:3;background:#E65100;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:11px;">P2</div>
+          <!-- P3: 7→10 -->
+          <div style="flex:3;background:#2E7D32;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:11px;">P3</div>
+          <!-- P1: 10→14 -->
+          <div style="flex:4;background:#1565C0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:11px;">P1</div>
+          <!-- P1: 14→18 -->
+          <div style="flex:4;background:#1976D2;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:11px;">P1</div>
+          <!-- P1: 18→22 -->
+          <div style="flex:4;background:#1565C0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:11px;">P1</div>
+          <!-- P1: 22→26 -->
+          <div style="flex:4;background:#1976D2;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:11px;">P1</div>
+          <!-- P1: 26→30 -->
+          <div style="flex:4;background:#1565C0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:11px;">P1</div>
+        </div>
+        <div style="display:flex;width:100%;font-size:10px;color:#555;margin-top:3px;box-sizing:border-box;">
+          <div style="flex:4;text-align:left;">0</div>
+          <div style="flex:3;text-align:left;">4</div>
+          <div style="flex:3;text-align:left;">7</div>
+          <div style="flex:4;text-align:left;">10</div>
+          <div style="flex:4;text-align:left;">14</div>
+          <div style="flex:4;text-align:left;">18</div>
+          <div style="flex:4;text-align:left;">22</div>
+          <div style="flex:4;text-align:left;">26</div>
+          <div style="flex:0 0 auto;padding-left:1px;">30</div>
+        </div>
+      </div>
+    </div>
+    <!-- بطاقة خطوات الحل -->
+    <div style="background:#e3f2fd;border-radius:8px;padding:10px 14px;font-size:13px;color:#0d47a1;margin:10px 0;border-right:4px solid #1565C0;">
+      <div style="font-weight:700;margin-bottom:8px;font-size:14px;">🧮 كيف نحسب؟ — مصدر كل رقم</div>
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <div style="background:#fff;border-radius:6px;padding:7px 10px;border-right:3px solid #1565C0;">
+          <span style="font-weight:700;color:#1565C0;">الخطوة 1 — من الجدول:</span> نأخذ <strong>Burst Time</strong> لكل عملية — يُستخدم في حساب زمن الانتظار فقط في Round Robin
+        </div>
+        <div style="background:#fff;border-radius:6px;padding:7px 10px;border-right:3px solid #E65100;">
+          <span style="font-weight:700;color:#E65100;">الخطوة 2 — من مخطط Gantt:</span> نقرأ <strong>آخر لحظة انتهت فيها العملية نهائياً</strong> (آخر شريط لها في المخطط)
+        </div>
+        <div style="background:#fff;border-radius:6px;padding:7px 10px;border-right:3px solid #2E7D32;">
+          <span style="font-weight:700;color:#2E7D32;">الخطوة 3 — الحساب (Round Robin مختلف):</span>
+          <span style="display:block;margin-top:3px;">زمن الانتظار = <strong>زمن الإكمال</strong> − <strong>وقت الوصول</strong> − <strong>Burst Time</strong></span>
+          <span style="display:block;">زمن الإكمال = <strong>وقت الانتهاء الأخير</strong> (من Gantt) − <strong>وقت الوصول</strong> (من الجدول)</span>
+        </div>
+      </div>
+    </div>
+    <div style="background:#f5f5f5;border-radius:8px;padding:10px 14px;font-size:13px;color:#333;line-height:2;">
+      <div style="font-weight:700;border-bottom:1px solid #ddd;padding-bottom:4px;margin-bottom:6px;">زمن الانتظار = زمن الإكمال − وقت الوصول − Burst Time</div>
+      <div dir="ltr">P1 = 30 − 0 − 24 = <strong>6</strong></div>
+      <div dir="ltr">P2 = 7 − 0 − 3 = <strong>4</strong></div>
+      <div dir="ltr">P3 = 10 − 0 − 3 = <strong>7</strong></div>
+      <div dir="ltr"><strong>متوسط = (6 + 4 + 7) ÷ 3 = <span style="color:#c62828;">5.67 ms</span></strong></div>
+      <div style="border-top:1px solid #ddd;margin:8px 0;"></div>
+      <div style="font-weight:700;border-bottom:1px solid #ddd;padding-bottom:4px;margin-bottom:6px;">زمن الإكمال = وقت الانتهاء (Gantt) − وقت الوصول (الجدول)</div>
+      <div dir="ltr">P1 = 30 − 0 = <strong>30</strong></div>
+      <div dir="ltr">P2 = 7 − 0 = <strong>7</strong></div>
+      <div dir="ltr">P3 = 10 − 0 = <strong>10</strong></div>
+      <div dir="ltr"><strong>متوسط = (30 + 7 + 10) ÷ 3 = <span style="color:#1565C0;">15.67 ms</span></strong></div>
+      <div style="border-top:1px solid #ddd;margin:8px 0;"></div>
+      <div style="font-weight:700;border-bottom:1px solid #ddd;padding-bottom:4px;margin-bottom:6px;">الإنتاجية (Throughput) = عدد العمليات ÷ الزمن الكلي</div>
+      <div dir="ltr">3 ÷ 30 = <span style="color:#2E7D32;font-weight:700;">0.1 عملية/ms</span></div>
+    </div>
   </div>
 
   <!-- TAB: MULAKHKHAS -->
@@ -2494,23 +2822,23 @@ P3 = 7 - 0 = 4 (انتظر 7ms قبل بدء التنفيذ)
 
     <!-- 2: خط زمني للمجدولات -->
     <h3 style="color:#0f3460;margin:20px 0 10px;font-size:16px;border-right:3px solid #e94560;padding-right:10px;">2. أنواع المجدولات الثلاثة</h3>
-    <div style="display:flex;align-items:stretch;gap:0;margin-bottom:18px;flex-wrap:wrap;">
-      <div style="flex:1;min-width:140px;background:#ffebee;border-radius:8px 0 0 8px;padding:14px;border-top:3px solid #f44336;">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;margin-bottom:18px;max-width:320px;margin-right:auto;margin-left:auto;">
+      <div style="width:100%;background:#ffebee;border-radius:8px;padding:14px;border-top:3px solid #f44336;box-sizing:border-box;">
         <div style="font-size:11px;font-weight:700;color:#f44336;margin-bottom:4px;">بطيء جداً</div>
-        <p style="font-weight:800;color:#b71c1c;margin:0 0 4px;">Long-term</p>
-        <p style="font-size:12px;color:#333;margin:0;">المجدول طويل الأمد<br>القرص → الذاكرة<br>New → Ready</p>
+        <p style="font-weight:800;color:#b71c1c;margin:0 0 4px;">Long-term — المجدول طويل الأمد</p>
+        <p style="font-size:12px;color:#333;margin:0;">القرص → الذاكرة &nbsp;|&nbsp; New → Ready</p>
       </div>
-      <div style="display:flex;align-items:center;color:#aaa;font-size:20px;padding:0 4px;">→</div>
-      <div style="flex:1;min-width:140px;background:#fff3e0;padding:14px;border-top:3px solid #FF9800;">
+      <div style="font-size:1.2em;color:#aaa;line-height:1;">↓</div>
+      <div style="width:100%;background:#fff3e0;border-radius:8px;padding:14px;border-top:3px solid #FF9800;box-sizing:border-box;">
         <div style="font-size:11px;font-weight:700;color:#FF9800;margin-bottom:4px;">متوسط</div>
-        <p style="font-weight:800;color:#e65100;margin:0 0 4px;">Medium-term</p>
-        <p style="font-size:12px;color:#333;margin:0;">المجدول متوسط الأمد<br>تعليق/استئناف العمليات<br>عند نقص الموارد</p>
+        <p style="font-weight:800;color:#e65100;margin:0 0 4px;">Medium-term — المجدول متوسط الأمد</p>
+        <p style="font-size:12px;color:#333;margin:0;">تعليق/استئناف العمليات عند نقص الموارد</p>
       </div>
-      <div style="display:flex;align-items:center;color:#aaa;font-size:20px;padding:0 4px;">→</div>
-      <div style="flex:1;min-width:140px;background:#e8f5e9;border-radius:0 8px 8px 0;padding:14px;border-top:3px solid #4CAF50;">
+      <div style="font-size:1.2em;color:#aaa;line-height:1;">↓</div>
+      <div style="width:100%;background:#e8f5e9;border-radius:8px;padding:14px;border-top:3px solid #4CAF50;box-sizing:border-box;">
         <div style="font-size:11px;font-weight:700;color:#4CAF50;margin-bottom:4px;">سريع جداً</div>
-        <p style="font-weight:800;color:#1b5e20;margin:0 0 4px;">Short-term</p>
-        <p style="font-size:12px;color:#333;margin:0;">المجدول قصير الأمد<br>يختار من Ready Queue<br>يعمل باستمرار</p>
+        <p style="font-weight:800;color:#1b5e20;margin:0 0 4px;">Short-term — المجدول قصير الأمد</p>
+        <p style="font-size:12px;color:#333;margin:0;">يختار من Ready Queue &nbsp;|&nbsp; يعمل باستمرار</p>
       </div>
     </div>
 
@@ -2529,13 +2857,15 @@ P3 = 7 - 0 = 4 (انتظر 7ms قبل بدء التنفيذ)
 
     <!-- 4: مقارنة الخوارزميات -->
     <h3 style="color:#0f3460;margin:20px 0 10px;font-size:16px;border-right:3px solid #e94560;padding-right:10px;">4. مقارنة خوارزميات الجدولة</h3>
-    <table style="margin-bottom:18px;">
+    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+    <table style="margin-bottom:18px;min-width:500px;">
       <tr><th>الخوارزمية</th><th>الاسم العربي</th><th>المبدأ</th><th>الميزة</th><th>العيب</th></tr>
       <tr><td><strong>FCFS</strong></td><td>الأول يُخدم أولاً</td><td>ترتيب الوصول</td><td>بسيطة وعادلة</td><td>Convoy Effect — تأثير القافلة</td></tr>
       <tr><td><strong>SJF</strong></td><td>الأقصر أولاً</td><td>أقصر Burst أولاً</td><td>أقل متوسط انتظار</td><td>Starvation + تحتاج معرفة مسبقة</td></tr>
       <tr><td><strong>Priority</strong></td><td>الأولوية</td><td>رقم الأولوية</td><td>ينفذ المهم أولاً</td><td>Starvation (حل: Aging)</td></tr>
       <tr><td><strong>Round Robin</strong></td><td>المشاركة الزمنية</td><td>Quantum لكل عملية</td><td>عادلة — لا Starvation</td><td>Overhead من Context Switching</td></tr>
     </table>
+    </div>
 
     <!-- 5: بطاقات قرار -->
     <h3 style="color:#0f3460;margin:20px 0 10px;font-size:16px;border-right:3px solid #e94560;padding-right:10px;">5. متى تختار أي خوارزمية؟</h3>
@@ -2564,10 +2894,51 @@ P3 = 7 - 0 = 4 (انتظر 7ms قبل بدء التنفيذ)
 
     <!-- 6: معادلات الحساب -->
     <h3 style="color:#0f3460;margin:20px 0 10px;font-size:16px;border-right:3px solid #e94560;padding-right:10px;">6. معادلات الحساب الأساسية</h3>
-    <div style="background:#f5f5f5;border-radius:8px;padding:14px;font-family:monospace;line-height:2.2;margin-bottom:18px;">
-      <div><strong>Turnaround Time — زمن الإكمال</strong> = زمن الانتهاء − زمن الدخول</div>
-      <div><strong>Waiting Time — زمن الانتظار</strong> = Turnaround Time − Burst Time</div>
-      <div><strong>متوسط زمن الانتظار</strong> = مجموع أوقات الانتظار ÷ عدد العمليات</div>
+    <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:18px;">
+      <!-- معادلة 1: زمن الإكمال -->
+      <div style="background:#f9f9f9;border-radius:8px;padding:8px 12px;border:1px solid #ddd;overflow-x:auto;">
+        <div style="font-size:0.75em;color:#555;font-weight:700;margin-bottom:5px;text-align:right;">زمن الإكمال (Turnaround Time)</div>
+        <div style="display:flex;align-items:center;gap:5px;font-size:0.82em;white-space:nowrap;direction:rtl;">
+          <span style="background:#1b5e20;color:#fff;padding:3px 10px;border-radius:5px;font-weight:700;">زمن الإكمال</span>
+          <span style="color:#555;font-weight:700;">=</span>
+          <span style="background:#e8f5e9;color:#1b5e20;padding:3px 10px;border-radius:5px;border:1px solid #4CAF50;">زمن الانتهاء</span>
+          <span style="color:#c62828;font-weight:900;font-size:1.2em;">&minus;</span>
+          <span style="background:#ffebee;color:#c62828;padding:3px 10px;border-radius:5px;border:1px solid #ef9a9a;">زمن الوصول</span>
+        </div>
+      </div>
+      <!-- معادلة 2: زمن الانتظار -->
+      <div style="background:#f9f9f9;border-radius:8px;padding:8px 12px;border:1px solid #ddd;overflow-x:auto;">
+        <div style="font-size:0.75em;color:#555;font-weight:700;margin-bottom:5px;text-align:right;">زمن الانتظار (Waiting Time)</div>
+        <div style="display:flex;align-items:center;gap:5px;font-size:0.82em;white-space:nowrap;direction:rtl;">
+          <span style="background:#0d47a1;color:#fff;padding:3px 10px;border-radius:5px;font-weight:700;">زمن الانتظار</span>
+          <span style="color:#555;font-weight:700;">=</span>
+          <span style="background:#e3f2fd;color:#0d47a1;padding:3px 10px;border-radius:5px;border:1px solid #1565C0;">بداية التنفيذ</span>
+          <span style="color:#c62828;font-weight:900;font-size:1.2em;">&minus;</span>
+          <span style="background:#ffebee;color:#c62828;padding:3px 10px;border-radius:5px;border:1px solid #ef9a9a;">زمن الوصول</span>
+        </div>
+      </div>
+      <!-- معادلة 3: متوسط -->
+      <div style="background:#f9f9f9;border-radius:8px;padding:8px 12px;border:1px solid #ddd;overflow-x:auto;">
+        <div style="font-size:0.75em;color:#555;font-weight:700;margin-bottom:5px;text-align:right;">المتوسط (Average)</div>
+        <div style="display:flex;align-items:center;gap:5px;font-size:0.82em;white-space:nowrap;direction:rtl;">
+          <span style="background:#e65100;color:#fff;padding:3px 10px;border-radius:5px;font-weight:700;">المتوسط</span>
+          <span style="color:#555;font-weight:700;">=</span>
+          <span style="background:#fff3e0;color:#e65100;padding:3px 10px;border-radius:5px;border:1px solid #FF9800;">مجموع الأوقات</span>
+          <span style="color:#555;font-weight:900;font-size:1.2em;">&divide;</span>
+          <span style="background:#fff3e0;color:#e65100;padding:3px 10px;border-radius:5px;border:1px solid #FF9800;">عدد العمليات</span>
+        </div>
+      </div>
+      <!-- معادلة 4: الإنتاجية -->
+      <div style="background:#f9f9f9;border-radius:8px;padding:8px 12px;border:1px solid #ddd;overflow-x:auto;">
+        <div style="font-size:0.75em;color:#555;font-weight:700;margin-bottom:5px;text-align:right;">الإنتاجية (Throughput)</div>
+        <div style="display:flex;align-items:center;gap:5px;font-size:0.82em;white-space:nowrap;direction:rtl;">
+          <span style="background:#2E7D32;color:#fff;padding:3px 10px;border-radius:5px;font-weight:700;">الإنتاجية</span>
+          <span style="color:#555;font-weight:700;">=</span>
+          <span style="background:#e8f5e9;color:#2E7D32;padding:3px 10px;border-radius:5px;border:1px solid #4CAF50;">عدد العمليات المكتملة</span>
+          <span style="color:#555;font-weight:900;font-size:1.2em;">&divide;</span>
+          <span style="background:#e8f5e9;color:#2E7D32;padding:3px 10px;border-radius:5px;border:1px solid #4CAF50;">الزمن الكلي</span>
+        </div>
+      </div>
     </div>
 
     <!-- 7: مصطلحات مهمة -->
@@ -2790,11 +3161,11 @@ P3 = 7 - 0 = 4 (انتظر 7ms قبل بدء التنفيذ)
 
     <div class="mcq-card" id="l4q8">
       <div class="mcq-num">السؤال 8 / 10</div>
-      <div class="mcq-q">عمليات P1(24ms), P2(3ms), P3(3ms) تصل بالترتيب بـ FCFS. ما متوسط زمن الانتظار؟</div>
+      <div class="mcq-q">عمليات P1(Burst=24), P2(Burst=3, وصل t=3), P3(Burst=3, وصل t=0) بخوارزمية FCFS. ما متوسط زمن الانتظار؟</div>
       <button class="mcq-opt" onclick="checkMCQ(this,false,'l4q8')">أ) 8 ms</button>
       <button class="mcq-opt" onclick="checkMCQ(this,false,'l4q8')">ب) 12 ms</button>
       <button class="mcq-opt" onclick="checkMCQ(this,true,'l4q8')">ج) 16 ms</button>
-      <button class="mcq-opt" onclick="checkMCQ(this,false,'l4q8')">د) 20 ms</button>
+      <button class="mcq-opt" onclick="checkMCQ(this,false,'l4q8')">د) 17 ms</button>
       <div class="mcq-feedback" id="fb-l4q8"></div>
     </div>
 
@@ -2822,6 +3193,13 @@ P3 = 7 - 0 = 4 (انتظر 7ms قبل بدء التنفيذ)
 <!-- END LESSON 4 -->
 
 </div><!-- end container -->
+
+<footer style="text-align:center;padding:28px 16px 20px;margin-top:32px;border-top:1px solid #ddd;background:#fff;">
+  <div style="font-size:18px;font-weight:800;color:#1a1a2e;letter-spacing:1px;margin-bottom:6px;">
+    ⚡ Farhat<span style="color:#e94560;">Tech</span>
+  </div>
+  <div style="font-size:13px;color:#888;">لا تنسونا من صالح دعائكم 🤍</div>
+</footer>
 
 <script>
 function showLesson(id) {
